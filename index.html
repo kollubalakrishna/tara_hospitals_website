@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TARA Multispeciality & Children's Hospital | Turkayamjal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tara: { primary: '#13918c', secondary: '#f5812b', dark: '#166765', light: '#f0fafa', orange: '#fff6ee' },
+          },
+          fontFamily: { display: ['Playfair Display', 'serif'], body: ['Inter', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* ── Marquee ── */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* ── Glassmorphism ── */
+    .glass {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .glass-dark {
+      background: rgba(22, 103, 101, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-white {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all .7s cubic-bezier(.25, .46, .45, .94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Header ── */
+    .header-solid {
+      background: rgba(255, 255, 255, 0.97) !important;
+      backdrop-filter: blur(12px) !important;
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .header-solid .nav-link {
+      color: #0f172a !important;
+    }
+
+    .header-solid .nav-link:hover {
+      color: #13918c !important;
+    }
+
+    .header-solid .header-cta {
+      background: #13918c !important;
+      color: #fff !important;
+    }
+
+    .header-solid .logo-text {
+      color: #166765 !important;
+    }
+
+    /* ── Floating Button Pulse ── */
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(1);
+        opacity: .6
+      }
+
+      100% {
+        transform: scale(1.4);
+        opacity: 0
+      }
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      background: #f5812b;
+      animation: pulse-ring 2s ease-out infinite;
+      z-index: -1;
+    }
+
+    /* ── Service Card Hover ── */
+    .service-card {
+      transition: all .35s cubic-bezier(.25, .46, .45, .94);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(19, 145, 140, 0.15);
+      border-color: #13918c;
+    }
+
+    .service-card:hover .service-icon {
+      background: #13918c;
+      color: #fff;
+    }
+
+    /* ── Doctor Card ── */
+    .doctor-card {
+      transition: all .35s ease;
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.1);
+    }
+
+    .doctor-card:hover .doc-img {
+      transform: scale(1.05);
+    }
+
+    .doc-img {
+      transition: transform .5s ease;
+    }
+
+    /* ── Insurance Logo ── */
+    .ins-logo {
+      filter: grayscale(100%);
+      opacity: .5;
+      transition: all .4s ease;
+    }
+
+    .ins-logo:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    /* ── FAQ Accordion ── */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s ease;
+    }
+
+    .faq-answer.open {
+      max-height: 300px;
+      padding-top: 12px;
+    }
+
+    .faq-icon {
+      transition: transform .3s ease;
+    }
+
+    .faq-icon.rotated {
+      transform: rotate(45deg);
+    }
+
+    /* ── Testimonial Carousel ── */
+    .testi-track {
+      display: flex;
+      transition: transform .6s cubic-bezier(.25, .46, .45, .94);
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      transform: scale(.92) translateY(20px);
+      transition: transform .35s cubic-bezier(.25, .46, .45, .94);
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    /* ── Mobile Menu ── */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform .4s cubic-bezier(.25, .46, .45, .94);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* ── Custom Scrollbar ── */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #13918c;
+      border-radius: 4px;
+    }
+
+    /* ── Hero overlay ── */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(22, 103, 101, 0.85) 0%, rgba(19, 145, 140, 0.6) 50%, rgba(0, 0, 0, 0.3) 100%);
+    }
+
+    /* ── Section divider ── */
+    .section-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .section-wave svg {
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+
+    /* ── Pill tag ── */
+    .pill {
+      transition: all .25s ease;
+    }
+
+    .pill:hover {
+      background: #13918c;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ── Custom checkbox ── */
+    .check-icon {
+      color: #f5812b;
+    }
+
+    /* ── Floating social ── */
+    .social-float a {
+      transition: all .25s ease;
+    }
+
+    .social-float a:hover {
+      transform: translateX(-4px);
+      background: #13918c;
+      color: #fff;
+    }
+
+    /* ── Form focus ── */
+    .form-input:focus {
+      border-color: #13918c;
+      box-shadow: 0 0 0 3px rgba(19, 145, 140, 0.12);
+    }
+
+    /* ── Hero dual image ── */
+    .hero-img-main {
+      border-radius: 1.5rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-img-float {
+      border-radius: 1rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border: 4px solid #fff;
+    }
+
+    /* ── Why card ── */
+    .why-card {
+      transition: all .35s ease;
+    }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(19, 145, 140, 0.12);
+    }
+
+    #menuToggle{
+      background: #f5812b;
+    }
+  </style>
+</head>
+
+<body class="font-body antialiased">
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 1. TOP BAR (Marquee)                        -->
+  <!-- ════════════════════════════════════════════ -->
+  <div id="topbar" class="bg-tara-dark text-white text-xs md:text-sm py-2 overflow-hidden relative z-50">
+    <div class="marquee-track">
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:hospital-building"
+          data-width="16"></span> 100 Bed State-of-the-Art Hospital in Turkayamjal</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:ambulance"
+          data-width="16"></span> 24×7 Emergency &amp; Trauma Care</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:baby-carriage"
+          data-width="16"></span> Advanced NICU / PICU Facilities</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:stethoscope"
+          data-width="16"></span> Expert In-House Specialists Available Round the Clock</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:shield-check"
+          data-width="16"></span> All Major Insurance Accepted</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:hospital-building"
+          data-width="16"></span> 100 Bed State-of-the-Art Hospital in Turkayamjal</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:ambulance"
+          data-width="16"></span> 24×7 Emergency &amp; Trauma Care</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:baby-carriage"
+          data-width="16"></span> Advanced NICU / PICU Facilities</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:stethoscope"
+          data-width="16"></span> Expert In-House Specialists Available Round the Clock</span>
+      <span class="mx-8 flex items-center gap-2"><span class="iconify inline" data-icon="mdi:shield-check"
+          data-width="16"></span> All Major Insurance Accepted</span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 2. HEADER & NAVIGATION                      -->
+  <!-- ════════════════════════════════════════════ -->
+  <header id="mainHeader" class="fixed top-0 left-0 w-full z-40 transition-all duration-500" style="top:36px;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-tara-primary flex items-center justify-center">
+          <span class="iconify text-white" data-icon="mdi:hospital-box" data-width="26"></span>
+        </div>
+        <div class="leading-tight">
+          <span
+            class="logo-text font-display font-bold text-lg md:text-xl text-white transition-colors duration-300">TARA</span>
+          <span
+            class="hidden sm:block text-[10px] text-white/70 tracking-wider uppercase transition-colors duration-300">Hospital</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <a href="#about"
+          class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">About</a>
+        <a href="#services"
+          class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Services</a>
+        <a href="#specialities"
+          class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Specialities</a>
+        <a href="#infrastructure"
+          class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Infrastructure</a>
+        <a href="#diagnostics"
+          class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Diagnostics</a>
+        <a href="#testimonials"
+          class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Testimonials</a>
+        <a href="#contact"
+          class="nav-link text-sm font-medium text-white/90 hover:text-white px-3 py-2 rounded-lg transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <a href="#" onclick="openModal(event)"
+        class="header-cta hidden md:inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all border border-white/20">
+        <span class="iconify" data-icon="mdi:calendar-check" data-width="18"></span>
+        Book Appointment
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button id="menuToggle" class="lg:hidden text-white p-2" aria-label="Menu">
+        <span class="iconify" data-icon="mdi:menu" data-width="28" id="menuIcon"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-In Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-50 bg-tara-dark">
+    <div class="flex items-center justify-between px-6 h-16">
+      <span class="font-display font-bold text-xl text-white">TARA Hospital</span>
+      <button id="menuClose" class="text-white p-2"><span class="iconify" data-icon="mdi:close"
+          data-width="28"></span></button>
+    </div>
+    <nav class="flex flex-col items-center justify-center gap-6 h-[calc(100%-64px)]">
+      <a href="#about"
+        class="mobile-link text-2xl font-display text-white/90 hover:text-tara-secondary transition-colors">About</a>
+      <a href="#services"
+        class="mobile-link text-2xl font-display text-white/90 hover:text-tara-secondary transition-colors">Services</a>
+      <a href="#specialities"
+        class="mobile-link text-2xl font-display text-white/90 hover:text-tara-secondary transition-colors">Specialities</a>
+      <a href="#infrastructure"
+        class="mobile-link text-2xl font-display text-white/90 hover:text-tara-secondary transition-colors">Infrastructure</a>
+      <a href="#diagnostics"
+        class="mobile-link text-2xl font-display text-white/90 hover:text-tara-secondary transition-colors">Diagnostics</a>
+      <a href="#testimonials"
+        class="mobile-link text-2xl font-display text-white/90 hover:text-tara-secondary transition-colors">Testimonials</a>
+      <a href="#contact"
+        class="mobile-link text-2xl font-display text-white/90 hover:text-tara-secondary transition-colors">Contact</a>
+      <a href="#" onclick="openModal(event)"
+        class="mt-4 bg-tara-secondary text-white px-8 py-3 rounded-full font-medium text-lg">Book Appointment</a>
+    </nav>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 3. HERO SECTION                             -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1920&h=1080&fit=crop&q=80"
+      alt="TARA Hospital Building" class="absolute inset-0 w-full h-full object-cover">
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-0 w-full">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <!-- Left: Text -->
+        <div class="text-center lg:text-left">
+          <div
+            class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 mb-6">
+            <span class="w-2 h-2 rounded-full bg-tara-secondary animate-pulse"></span>
+            <span class="text-white/90 text-xs font-medium tracking-wide uppercase">24×7 Emergency Care</span>
+          </div>
+          <h1
+            class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight mb-6">
+            Guiding you to<br><span class="text-tara-secondary">Better Health</span>
+          </h1>
+          <p class="text-white/80 text-lg md:text-xl max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Compassionate Care, Advanced Medicine — where every patient is family and every treatment is tailored to
+            you.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#contact"
+              class="inline-flex items-center justify-center gap-2 bg-tara-secondary hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-full transition-all shadow-lg shadow-orange-500/25 text-base">
+              <span class="iconify" data-icon="mdi:calendar-clock" data-width="20"></span>
+              Book Appointment
+            </a>
+            <a href="#about"
+              class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur text-white font-medium px-8 py-4 rounded-full transition-all border border-white/20 text-base">
+              <span class="iconify" data-icon="mdi:play-circle-outline" data-width="20"></span>
+              Learn More
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 mt-12 max-w-md mx-auto lg:mx-0">
+            <div class="text-center lg:text-left">
+              <div class="font-display text-3xl font-bold text-white">100<span class="text-tara-secondary">+</span>
+              </div>
+              <div class="text-white/60 text-xs mt-1">Bed Capacity</div>
+            </div>
+            <div class="text-center lg:text-left">
+              <div class="font-display text-3xl font-bold text-white">25<span class="text-tara-secondary">+</span></div>
+              <div class="text-white/60 text-xs mt-1">Specialists</div>
+            </div>
+            <div class="text-center lg:text-left">
+              <div class="font-display text-3xl font-bold text-white">10k<span class="text-tara-secondary">+</span>
+              </div>
+              <div class="text-white/60 text-xs mt-1">Happy Patients</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Dual Image Composition -->
+        <div class="hidden lg:flex justify-center items-center relative">
+          <div class="relative w-full max-w-md">
+            <img src="hero_multispeciality_hero.webp"
+              alt="Doctor with Patient" class="hero-img-main w-full h-[450px] object-cover">
+            <img src="hero_children_care.webp"
+              alt="Child Patient Healthcare" class="hero-img-float absolute -bottom-12 -left-16 w-52 h-52 object-cover">
+            <!-- Floating badge -->
+            <div class="glass absolute -top-4 -right-4 rounded-2xl px-5 py-3 text-white">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-tara-secondary flex items-center justify-center">
+                  <span class="iconify text-white" data-icon="mdi:heart-pulse" data-width="20"></span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">Trusted Care</div>
+                  <div class="text-xs text-white/70">Since 2020</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave Divider -->
+    <div class="section-wave">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0 60V20C360 -5 720 50 1080 20C1260 5 1380 15 1440 20V60H0Z" fill="#ffffff" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 4. ABOUT US SECTION                         -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="about" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Image -->
+        <div class="reveal relative">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=700&h=500&fit=crop&q=80"
+            alt="Medical Team at TARA Hospital"
+            class="rounded-3xl shadow-xl w-full h-[350px] md:h-[450px] object-cover">
+          <div class="absolute -bottom-6 -right-6 bg-tara-primary text-white rounded-2xl p-6 shadow-xl hidden md:block">
+            <div class="font-display text-4xl font-bold">100</div>
+            <div class="text-sm text-white/80">Bed Hospital</div>
+          </div>
+          <div
+            class="absolute top-6 -left-3 bg-tara-secondary text-white rounded-xl px-4 py-2 text-sm font-semibold shadow-lg hidden md:block">
+            <span class="iconify inline mr-1" data-icon="mdi:check-decagram" data-width="16"></span> NABH Standards
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal">
+          <div
+            class="inline-flex items-center gap-2 bg-tara-light text-tara-primary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase">
+            <span class="iconify" data-icon="mdi:information-outline" data-width="14"></span> About Us
+          </div>
+          <h2
+            class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight tracking-tight mb-6">
+            Compassionate Care,<br><span class="text-tara-primary">Advanced Medicine</span>
+          </h2>
+          <p class="text-slate-600 text-lg leading-relaxed mb-6">
+            TARA Multispeciality &amp; Children's Hospital is a 100-bed state-of-the-art facility in Turkayamjal,
+            designed to deliver evidence-based, patient-centric healthcare. From advanced neonatology to critical care,
+            we bring together experienced specialists and cutting-edge technology under one roof.
+          </p>
+          <p class="text-slate-500 leading-relaxed mb-8">
+            Our mission is to make world-class healthcare accessible and affordable. Every treatment plan at TARA is
+            grounded in compassion, clinical excellence, and a deep commitment to the well-being of every patient — from
+            the youngest newborn to the eldest elder.
+          </p>
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="flex items-center gap-3"><span class="iconify text-tara-secondary" data-icon="mdi:check-circle"
+                data-width="22"></span><span class="text-sm font-medium text-slate-700">Evidence-Based Care</span></div>
+            <div class="flex items-center gap-3"><span class="iconify text-tara-secondary" data-icon="mdi:check-circle"
+                data-width="22"></span><span class="text-sm font-medium text-slate-700">100+ Bed Capacity</span></div>
+            <div class="flex items-center gap-3"><span class="iconify text-tara-secondary" data-icon="mdi:check-circle"
+                data-width="22"></span><span class="text-sm font-medium text-slate-700">24×7 Emergency</span></div>
+            <div class="flex items-center gap-3"><span class="iconify text-tara-secondary" data-icon="mdi:check-circle"
+                data-width="22"></span><span class="text-sm font-medium text-slate-700">In-House Specialists</span>
+            </div>
+          </div>
+          <a href="#services"
+            class="inline-flex items-center gap-2 bg-tara-primary hover:bg-tara-dark text-white font-medium px-7 py-3.5 rounded-full transition-all shadow-md">
+            Explore Services <span class="iconify" data-icon="mdi:arrow-right" data-width="18"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 5. SCOPE OF SERVICES                        -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="services" class="py-20 md:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div
+          class="inline-flex items-center gap-2 bg-tara-light text-tara-primary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase">
+          <span class="iconify" data-icon="mdi:medical-bag" data-width="14"></span> Our Services
+        </div>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-4">Scope of
+          <span class="text-tara-primary">Services</span></h2>
+        <p class="text-slate-500 text-lg">Comprehensive medical services delivered with expertise and empathy.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+          <div
+            class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+            <span class="iconify" data-icon="mdi:baby-face-outline" data-width="28"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">Neonatology</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Advanced NICU with ventilator support for premature and
+            critically ill newborns.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+          <div
+            class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+            <span class="iconify" data-icon="mdi:heart-pulse" data-width="28"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">Critical Care</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">State-of-the-art ICU with 24×7 intensivist monitoring and
+            life support systems.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+  
+  <div class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+    
+    <iconify-icon icon="mdi:heart-pulse" width="28" height="28"></iconify-icon>
+    
+  </div>
+
+  <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">
+    Cardiology
+  </h3>
+
+  <p class="text-slate-500 text-sm leading-relaxed">
+    Comprehensive cardiac diagnostics, interventional procedures, and rehabilitation.
+  </p>
+
+</div>
+        <!-- Card 4 -->
+        <div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+          <div
+            class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+            <span class="iconify" data-icon="mdi:bone" data-width="28"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">Orthopaedics</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Joint replacements, trauma surgery, sports medicine, and
+            rehabilitation programs.</p>
+        </div>
+        <!-- Card 5 -->
+<div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+  
+  <div class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+    
+    <iconify-icon icon="mdi:brain" width="28" height="28"></iconify-icon>
+    
+  </div>
+
+  <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">
+    Neurology
+  </h3>
+
+  <p class="text-slate-500 text-sm leading-relaxed">
+    Expert management of stroke, epilepsy, and complex neurological disorders.
+  </p>
+
+</div>
+        <!-- Card 6 -->
+        <div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+  
+  <div class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+    
+    <i class="fa-solid fa-droplet text-xl"></i>
+    
+  </div>
+
+  <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">
+    Nephrology
+  </h3>
+
+  <p class="text-slate-500 text-sm leading-relaxed">
+    Dialysis, kidney transplantation support, and chronic kidney disease management.
+  </p>
+
+</div>
+        <!-- Card 7 -->
+        <div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+          <div
+            class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+            <span class="iconify" data-icon="mdi:lungs" data-width="28"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">Pulmonology</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Respiratory care, sleep medicine, and advanced pulmonary
+            diagnostics.</p>
+        </div>
+        <!-- Card 8 -->
+        <div class="service-card reveal bg-white rounded-2xl border border-slate-100 p-7 cursor-pointer group">
+          <div
+            class="service-icon w-14 h-14 rounded-xl bg-tara-light text-tara-primary flex items-center justify-center mb-5 transition-all">
+            <span class="iconify" data-icon="mdi:needle" data-width="28"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-slate-900 mb-2">Paediatric Surgery</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Minimally invasive and open surgical procedures for infants
+            and children.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 6. SUPER SPECIALITIES                       -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="specialities" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div
+          class="inline-flex items-center gap-2 bg-tara-orange text-tara-secondary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase">
+          <span class="iconify" data-icon="mdi:star-circle-outline" data-width="14"></span> Centres of Excellence
+        </div>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-4">Super
+          <span class="text-tara-primary">Specialities</span></h2>
+        <p class="text-slate-500 text-lg">Meet the expert minds behind TARA's centres of excellence.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Doctor 1 -->
+        <div class="doctor-card reveal bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+          <div class="relative h-64 overflow-hidden">
+            <img src="dr.ananya.webp"
+              alt="Paediatrician Dr. Ananya Sharma" class="doc-img w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-tara-primary text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Paediatrics</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Dr. Ananya Sharma</h3>
+            <p class="text-tara-primary text-sm font-medium mb-2">MBBS, MD (Paediatrics), Fellowship – Neonatology</p>
+            <p class="text-slate-500 text-sm leading-relaxed">Expert in newborn care, childhood infections, and
+              developmental disorders with 15+ years experience.</p>
+          </div>
+        </div>
+        <!-- Doctor 2 -->
+        <div class="doctor-card reveal bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+          <div class="relative h-64 overflow-hidden">
+            <img src="dr.priyanka_reddy.webp"
+              alt="Obstetrician Dr. Priya Reddy" class="doc-img w-full h-full object-cover">
+            <div
+              class="absolute top-4 right-4 bg-tara-secondary text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Obstetrics</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Dr. Priya Reddy</h3>
+            <p class="text-tara-primary text-sm font-medium mb-2">MBBS, MS (OBG), DNB – High-Risk Pregnancy</p>
+            <p class="text-slate-500 text-sm leading-relaxed">Specialist in high-risk pregnancies, laparoscopic surgery,
+              and women's health issues.</p>
+          </div>
+        </div>
+        <!-- Doctor 3 -->
+        <div class="doctor-card reveal bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&h=400&fit=crop&q=80"
+              alt="Surgeon Dr. Rajesh Kumar" class="doc-img w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-tara-dark text-white text-xs font-semibold px-3 py-1 rounded-full">
+              General Surgery</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Dr. Rajesh Kumar</h3>
+            <p class="text-tara-primary text-sm font-medium mb-2">MBBS, MS (General Surgery), FIAGES – Laparoscopic</p>
+            <p class="text-slate-500 text-sm leading-relaxed">Skilled laparoscopic and open surgeon specializing in
+              hernia, gallbladder, and GI procedures.</p>
+          </div>
+        </div>
+        <!-- Doctor 4 -->
+        <div class="doctor-card reveal bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+          <div class="relative h-64 overflow-hidden">
+            <img src="dr.vikram.webp"
+              alt="Cardiologist Dr. Vikram Patel" class="doc-img w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-tara-primary text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Cardiology</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Dr. Vikram Patel</h3>
+            <p class="text-tara-primary text-sm font-medium mb-2">MBBS, DM (Cardiology), FSCAI – Interventional</p>
+            <p class="text-slate-500 text-sm leading-relaxed">Interventional cardiologist with expertise in angioplasty,
+              pacemaker implants, and heart failure.</p>
+          </div>
+        </div>
+        <!-- Doctor 5 -->
+        <div class="doctor-card reveal bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+          <div class="relative h-64 overflow-hidden">
+            <img src="dr.suresh.webp"
+              alt="Orthopaedic Surgeon Dr. Suresh Babu" class="doc-img w-full h-full object-cover">
+            <div
+              class="absolute top-4 right-4 bg-tara-secondary text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Orthopaedics</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Dr. Suresh Babu</h3>
+            <p class="text-tara-primary text-sm font-medium mb-2">MBBS, MS (Ortho), Fellowship – Joint Replacement</p>
+            <p class="text-slate-500 text-sm leading-relaxed">Renowned joint replacement and trauma surgeon with a focus
+              on rapid recovery protocols.</p>
+          </div>
+        </div>
+        <!-- Doctor 6 -->
+        <div class="doctor-card reveal bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+          <div class="relative h-64 overflow-hidden">
+            <img src="dr.manisha.webp"
+              alt="Neurologist Dr. Meena Desai" class="doc-img w-full h-full object-cover">
+            <div class="absolute top-4 right-4 bg-tara-dark text-white text-xs font-semibold px-3 py-1 rounded-full">
+              Neurology</div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display text-xl font-semibold text-slate-900">Dr. Meena Desai</h3>
+            <p class="text-tara-primary text-sm font-medium mb-2">MBBS, DM (Neuro), Fellowship – Epilepsy</p>
+            <p class="text-slate-500 text-sm leading-relaxed">Neurologist specializing in stroke, epilepsy, and
+              neurodegenerative diseases in adults and children.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 7. WHY CHOOSE US                            -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="whyus" class="py-20 md:py-28 bg-tara-dark relative overflow-hidden">
+    <div
+      class="absolute top-0 right-0 w-96 h-96 bg-tara-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
+    </div>
+    <div
+      class="absolute bottom-0 left-0 w-80 h-80 bg-tara-secondary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div
+          class="inline-flex items-center gap-2 bg-white/10 text-tara-secondary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase border border-white/10">
+          <span class="iconify" data-icon="mdi:shield-star-outline" data-width="14"></span> Why Choose Us
+        </div>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4">What Sets Us
+          <span class="text-tara-secondary">Apart</span></h2>
+        <p class="text-white/60 text-lg">We believe healthcare should be both exceptional and accessible.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="why-card reveal glass rounded-2xl p-7 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-tara-primary/20 flex items-center justify-center mx-auto mb-5">
+            <span class="iconify text-tara-secondary" data-icon="mdi:account-heart-outline" data-width="32"></span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white mb-2">Patient-Centered Approach</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Every decision is made with the patient's comfort, dignity,
+            and well-being at the forefront.</p>
+        </div>
+        <div class="why-card reveal glass rounded-2xl p-7 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-tara-primary/20 flex items-center justify-center mx-auto mb-5">
+            <span class="iconify text-tara-secondary" data-icon="mdi:doctor" data-width="32"></span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white mb-2">Experienced In-House Doctors</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Round-the-clock specialist availability ensures you receive
+            expert care at any hour.</p>
+        </div>
+        <div class="why-card reveal glass rounded-2xl p-7 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-tara-primary/20 flex items-center justify-center mx-auto mb-5">
+            <span class="iconify text-tara-secondary" data-icon="mdi:domain" data-width="32"></span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white mb-2">Modern Infrastructure</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Equipped with the latest medical technology, modular OTs, and
+            advanced diagnostic labs.</p>
+        </div>
+        <div class="why-card reveal glass rounded-2xl p-7 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-tara-primary/20 flex items-center justify-center mx-auto mb-5">
+            <span class="iconify text-tara-secondary" data-icon="mdi:cash-check" data-width="32"></span>
+          </div>
+          <h3 class="font-display text-lg font-semibold text-white mb-2">Affordable Pricing</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Transparent billing and insurance support making quality
+            healthcare accessible to all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 8. INFRASTRUCTURE HIGHLIGHTS                -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="infrastructure" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Text side -->
+        <div class="reveal order-2 lg:order-1">
+          <div
+            class="inline-flex items-center gap-2 bg-tara-light text-tara-primary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase">
+            <span class="iconify" data-icon="mdi:office-building-outline" data-width="14"></span> Infrastructure
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-6">
+            World-Class <span class="text-tara-primary">Facilities</span>
+          </h2>
+          <p class="text-slate-500 text-lg leading-relaxed mb-8">
+            Our hospital is built to deliver clinical excellence with patient comfort at its core. Every facility is
+            designed to international standards.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl hover:bg-tara-light transition-colors">
+              <div class="w-8 h-8 rounded-full bg-tara-orange flex items-center justify-center shrink-0 mt-0.5">
+                <span class="iconify text-tara-secondary" data-icon="mdi:check" data-width="18"></span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-900">Modular Operation Theatres</h4>
+                <p class="text-slate-500 text-sm">HEPA-filtered, infection-controlled surgical suites with laminar
+                  airflow.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl hover:bg-tara-light transition-colors">
+              <div class="w-8 h-8 rounded-full bg-tara-orange flex items-center justify-center shrink-0 mt-0.5">
+                <span class="iconify text-tara-secondary" data-icon="mdi:check" data-width="18"></span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-900">24×7 Critical Care & ICU</h4>
+                <p class="text-slate-500 text-sm">Fully equipped ICU with central monitoring, ventilators, and dedicated
+                  intensivists.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl hover:bg-tara-light transition-colors">
+              <div class="w-8 h-8 rounded-full bg-tara-orange flex items-center justify-center shrink-0 mt-0.5">
+                <span class="iconify text-tara-secondary" data-icon="mdi:check" data-width="18"></span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-900">Ambient Birthing Suites</h4>
+                <p class="text-slate-500 text-sm">Home-like labour rooms with medical backup for a comfortable birthing
+                  experience.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-xl hover:bg-tara-light transition-colors">
+              <div class="w-8 h-8 rounded-full bg-tara-orange flex items-center justify-center shrink-0 mt-0.5">
+                <span class="iconify text-tara-secondary" data-icon="mdi:check" data-width="18"></span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-slate-900">Advanced NICU / PICU</h4>
+                <p class="text-slate-500 text-sm">Level III neonatal care with radiant warmers, phototherapy, and
+                  high-frequency ventilation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image side -->
+        <div class="reveal order-1 lg:order-2 relative">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&h=550&fit=crop&q=80"
+            alt="Hospital Infrastructure" class="rounded-3xl shadow-xl w-full h-[350px] md:h-[500px] object-cover">
+          <!-- Floating glass card -->
+          <div class="glass-white absolute bottom-6 left-6 right-6 md:left-8 md:right-8 rounded-2xl p-5">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-tara-primary flex items-center justify-center shrink-0">
+                <span class="iconify text-white" data-icon="mdi:certificate-outline" data-width="24"></span>
+              </div>
+              <div>
+                <div class="font-semibold text-slate-900 text-sm">NABH-Ready Standards</div>
+                <div class="text-slate-500 text-xs">Compliant with national quality and safety benchmarks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 9. DIAGNOSTIC & SUPPORT SERVICES            -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="diagnostics" class="py-20 md:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div
+          class="inline-flex items-center gap-2 bg-tara-light text-tara-primary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase">
+          <span class="iconify" data-icon="mdi:test-tube" data-width="14"></span> Diagnostics &amp; Support
+        </div>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+          Diagnostic & <span class="text-tara-primary">Support Services</span></h2>
+        <p class="text-slate-500 text-lg">End-to-end diagnostic capabilities and essential support services under one
+          roof.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 reveal">
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-primary" data-icon="mdi:ct-scan" data-width="20"></span> CT SCAN (64 Slice)
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-primary" data-icon="mdi:radiology-box" data-width="20"></span> Digital X-Ray
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-primary" data-icon="mdi:ultrasound-scan" data-width="20"></span> Ultrasound /
+          Color Doppler
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-primary" data-icon="mdi:microscope" data-width="20"></span> Full-Pathology Lab
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-primary" data-icon="mdi:heart-flash" data-width="20"></span> ECG / Echo / TMT
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-primary" data-icon="mdi:mri-scan" data-width="20"></span> MRI (Coming Soon)
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-secondary" data-icon="mdi:pill" data-width="20"></span> 24×7 Pharmacy
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-secondary" data-icon="mdi:ambulance" data-width="20"></span> Ambulance Services
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-secondary" data-icon="mdi:hand-heart-outline" data-width="20"></span> Blood
+          Bank Access
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-secondary" data-icon="mdi:bed-outline" data-width="20"></span> In-Patient Rooms
+          (Deluxe & Standard)
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-secondary" data-icon="mdi:food-apple-outline" data-width="20"></span> Dietary &
+          Nutrition Counselling
+        </span>
+        <span
+          class="pill inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-5 py-3 text-sm font-medium text-slate-700 cursor-pointer shadow-sm">
+          <span class="iconify text-tara-secondary" data-icon="mdi:physiotherapy" data-width="20"></span> Physiotherapy
+          & Rehab
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 10. INSURANCE LOGOS SLIDER                  -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="insurance" class="py-16 md:py-20 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10 reveal">
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Insurance <span
+            class="text-tara-primary">Partners</span></h2>
+        <p class="text-slate-500 mt-2">We accept all major health insurance plans</p>
+      </div>
+    </div>
+
+    <div class="overflow-hidden relative">
+      <div class="flex items-center gap-16 marquee-track" style="animation-duration:25s;">
+        <!-- Logo set 1 -->
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-star" data-width="40" style="color:#0d47a1"></span>
+          <span class="text-sm font-semibold text-slate-700">Star Health</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-home" data-width="40" style="color:#e65100"></span>
+          <span class="text-sm font-semibold text-slate-700">ICICI Lombard</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-check" data-width="40" style="color:#1b5e20"></span>
+          <span class="text-sm font-semibold text-slate-700">New India Assurance</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-half-full" data-width="40" style="color:#283593"></span>
+          <span class="text-sm font-semibold text-slate-700">Bajaj Allianz</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-key" data-width="40" style="color:#c62828"></span>
+          <span class="text-sm font-semibold text-slate-700">HDFC Ergo</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-link-variant" data-width="40" style="color:#00695c"></span>
+          <span class="text-sm font-semibold text-slate-700">Max Bupa</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-refresh" data-width="40" style="color:#6a1b9a"></span>
+          <span class="text-sm font-semibold text-slate-700">Religare</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-sun" data-width="40" style="color:#f57f17"></span>
+          <span class="text-sm font-semibold text-slate-700">United India</span>
+        </div>
+        <!-- Duplicate set for seamless loop -->
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-star" data-width="40" style="color:#0d47a1"></span>
+          <span class="text-sm font-semibold text-slate-700">Star Health</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-home" data-width="40" style="color:#e65100"></span>
+          <span class="text-sm font-semibold text-slate-700">ICICI Lombard</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-check" data-width="40" style="color:#1b5e20"></span>
+          <span class="text-sm font-semibold text-slate-700">New India Assurance</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-half-full" data-width="40" style="color:#283593"></span>
+          <span class="text-sm font-semibold text-slate-700">Bajaj Allianz</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-key" data-width="40" style="color:#c62828"></span>
+          <span class="text-sm font-semibold text-slate-700">HDFC Ergo</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-link-variant" data-width="40" style="color:#00695c"></span>
+          <span class="text-sm font-semibold text-slate-700">Max Bupa</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-refresh" data-width="40" style="color:#6a1b9a"></span>
+          <span class="text-sm font-semibold text-slate-700">Religare</span>
+        </div>
+        <div class="ins-logo flex flex-col items-center gap-2 shrink-0 px-6 py-4 bg-slate-50 rounded-xl min-w-[160px]">
+          <span class="iconify" data-icon="mdi:shield-sun" data-width="40" style="color:#f57f17"></span>
+          <span class="text-sm font-semibold text-slate-700">United India</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 11. TESTIMONIALS                            -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="testimonials" class="py-20 md:py-28 bg-tara-primary relative overflow-hidden">
+    <div class="absolute inset-0"
+      style="background:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&h=1080&fit=crop&q=80') center/cover;opacity:.12;">
+    </div>
+    <div class="absolute top-0 left-0 w-72 h-72 bg-tara-secondary/15 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div
+          class="inline-flex items-center gap-2 bg-white/10 text-tara-secondary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase border border-white/10">
+          <span class="iconify" data-icon="mdi:format-quote-close" data-width="14"></span> Testimonials
+        </div>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4">What Our
+          Patients <span class="text-tara-secondary">Say</span></h2>
+        <p class="text-white/60 text-lg">Real stories from families who trust TARA.</p>
+      </div>
+
+      <!-- Carousel -->
+      <div class="reveal relative">
+        <div class="overflow-hidden rounded-3xl">
+          <div id="testiTrack" class="testi-track">
+            <!-- Testimonial 1 -->
+            <div class="w-full shrink-0 px-2">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-8">
+                  <div class="flex items-center gap-1 mb-4">
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                  </div>
+                  <p class="text-white/90 leading-relaxed mb-6">"The NICU team at TARA saved our premature baby. Their
+                    care and dedication were extraordinary. We are forever grateful to Dr. Ananya and her team."</p>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-tara-secondary/20 flex items-center justify-center text-white font-semibold text-sm">
+                      RK</div>
+                    <div>
+                      <div class="text-white font-medium text-sm">Ramya Krishna</div>
+                      <div class="text-white/50 text-xs">Mother, NICU Patient</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="glass rounded-2xl p-8">
+                  <div class="flex items-center gap-1 mb-4">
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                  </div>
+                  <p class="text-white/90 leading-relaxed mb-6">"I had a knee replacement at TARA. Within 3 days I was
+                    walking. Dr. Suresh Babu and the physio team were incredible. Highly recommend!"</p>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-tara-secondary/20 flex items-center justify-center text-white font-semibold text-sm">
+                      VL</div>
+                    <div>
+                      <div class="text-white font-medium text-sm">Venkata Lakshmi</div>
+                      <div class="text-white/50 text-xs">Orthopaedic Patient</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Testimonial 2 -->
+            <div class="w-full shrink-0 px-2">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-8">
+                  <div class="flex items-center gap-1 mb-4">
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                  </div>
+                  <p class="text-white/90 leading-relaxed mb-6">"The birthing suite at TARA made my delivery feel like a
+                    beautiful experience rather than a clinical procedure. Dr. Priya was exceptionally supportive."</p>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-tara-secondary/20 flex items-center justify-center text-white font-semibold text-sm">
+                      SP</div>
+                    <div>
+                      <div class="text-white font-medium text-sm">Sneha Patil</div>
+                      <div class="text-white/50 text-xs">Obstetrics Patient</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="glass rounded-2xl p-8">
+                  <div class="flex items-center gap-1 mb-4">
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star" data-width="20"></span>
+                    <span class="iconify text-tara-secondary" data-icon="mdi:star-half-full" data-width="20"></span>
+                  </div>
+                  <p class="text-white/90 leading-relaxed mb-6">"My father had an emergency cardiac event at midnight.
+                    The TARA team acted within minutes. Dr. Vikram's timely intervention saved his life."</p>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-tara-secondary/20 flex items-center justify-center text-white font-semibold text-sm">
+                      AK</div>
+                    <div>
+                      <div class="text-white font-medium text-sm">Arun Kumar</div>
+                      <div class="text-white/50 text-xs">Cardiology Patient's Son</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex items-center justify-center gap-4 mt-8">
+          <button onclick="slideTesti(-1)"
+            class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+            <span class="iconify" data-icon="mdi:chevron-left" data-width="24"></span>
+          </button>
+          <div class="flex gap-2" id="testiDots">
+            <span class="w-3 h-3 rounded-full bg-white transition-all"></span>
+            <span class="w-3 h-3 rounded-full bg-white/30 transition-all"></span>
+          </div>
+          <button onclick="slideTesti(1)"
+            class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+            <span class="iconify" data-icon="mdi:chevron-right" data-width="24"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 12. CONTACT & FAQ SECTION                   -->
+  <!-- ════════════════════════════════════════════ -->
+  <section id="contact" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div
+          class="inline-flex items-center gap-2 bg-tara-light text-tara-primary rounded-full px-4 py-1.5 mb-4 text-xs font-semibold tracking-wide uppercase">
+          <span class="iconify" data-icon="mdi:message-text-outline" data-width="14"></span> Get in Touch
+        </div>
+        <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-4">Contact &
+          <span class="text-tara-primary">FAQ</span></h2>
+        <p class="text-slate-500 text-lg">Have questions? We have answers. Or reach out directly.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <!-- FAQ Accordion -->
+        <div class="reveal">
+          <h3 class="font-display text-2xl font-semibold text-slate-900 mb-6">Frequently Asked Questions</h3>
+          <div class="space-y-3" id="faqContainer">
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button
+                class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
+                onclick="toggleFaq(this)">
+                <span class="font-medium text-slate-900 pr-4">What are the hospital visiting hours?</span>
+                <span class="iconify faq-icon text-tara-primary shrink-0" data-icon="mdi:plus" data-width="22"></span>
+              </button>
+              <div class="faq-answer px-5 pb-5 text-slate-500 text-sm leading-relaxed">
+                General visiting hours are 10:00 AM – 12:00 PM and 4:00 PM – 6:00 PM daily. ICU visiting is limited to 5
+                minutes per visit, twice daily. Children below 12 are not permitted in ICU areas.
+              </div>
+            </div>
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button
+                class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
+                onclick="toggleFaq(this)">
+                <span class="font-medium text-slate-900 pr-4">Do you accept health insurance?</span>
+                <span class="iconify faq-icon text-tara-primary shrink-0" data-icon="mdi:plus" data-width="22"></span>
+              </button>
+              <div class="faq-answer px-5 pb-5 text-slate-500 text-sm leading-relaxed">
+                Yes, TARA accepts all major health insurance including Star Health, ICICI Lombard, Bajaj Allianz, HDFC
+                Ergo, New India Assurance, and many more. Our insurance desk assists with cashless approvals and claims
+                processing.
+              </div>
+            </div>
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button
+                class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
+                onclick="toggleFaq(this)">
+                <span class="font-medium text-slate-900 pr-4">Is emergency service available 24×7?</span>
+                <span class="iconify faq-icon text-tara-primary shrink-0" data-icon="mdi:plus" data-width="22"></span>
+              </button>
+              <div class="faq-answer px-5 pb-5 text-slate-500 text-sm leading-relaxed">
+                Absolutely. Our Emergency & Trauma Centre operates 24 hours a day, 7 days a week, with in-house
+                emergency physicians, surgeons, and ambulances always ready for rapid response.
+              </div>
+            </div>
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button
+                class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
+                onclick="toggleFaq(this)">
+                <span class="font-medium text-slate-900 pr-4">How can I book an appointment?</span>
+                <span class="iconify faq-icon text-tara-primary shrink-0" data-icon="mdi:plus" data-width="22"></span>
+              </button>
+              <div class="faq-answer px-5 pb-5 text-slate-500 text-sm leading-relaxed">
+                You can book via our online form, call us at +91-9876543210, WhatsApp, or walk in directly. Online
+                bookings receive priority scheduling and shorter wait times.
+              </div>
+            </div>
+            <div class="faq-item border border-slate-200 rounded-xl overflow-hidden">
+              <button
+                class="faq-btn w-full flex items-center justify-between p-5 text-left hover:bg-slate-50 transition-colors"
+                onclick="toggleFaq(this)">
+                <span class="font-medium text-slate-900 pr-4">What paediatric services are available?</span>
+                <span class="iconify faq-icon text-tara-primary shrink-0" data-icon="mdi:plus" data-width="22"></span>
+              </button>
+              <div class="faq-answer px-5 pb-5 text-slate-500 text-sm leading-relaxed">
+                We offer comprehensive paediatric care including general paediatrics, neonatology (NICU Level III),
+                paediatric surgery, child development, vaccination programs, and PICU for critically ill children.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enquiry Form -->
+        <div class="reveal">
+          <h3 class="font-display text-2xl font-semibold text-slate-900 mb-6">Book an Enquiry</h3>
+          <form id="enquiryForm" class="bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-100"
+            onsubmit="submitForm(event)">
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Full Name *</label>
+                <input type="text" required
+                  class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all"
+                  placeholder="Your name">
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Phone Number *</label>
+                <input type="tel" required
+                  class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all"
+                  placeholder="+91 XXXXX XXXXX">
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Email Address</label>
+              <input type="email"
+                class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all"
+                placeholder="your@email.com">
+            </div>
+            <div class="mb-4">
+              <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Department / Speciality *</label>
+              <select required
+                class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all text-slate-600">
+                <option value="">Select a department</option>
+                <option>Paediatrics & Neonatology</option>
+                <option>Obstetrics & Gynaecology</option>
+                <option>General Surgery</option>
+                <option>Cardiology</option>
+                <option>Orthopaedics</option>
+                <option>Neurology</option>
+                <option>Nephrology</option>
+                <option>Pulmonology</option>
+                <option>General Medicine</option>
+                <option>Emergency & Trauma</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="mb-6">
+              <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Your Message</label>
+              <textarea rows="4"
+                class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all resize-none"
+                placeholder="Describe your concern or query..."></textarea>
+            </div>
+            <button type="submit"
+              class="w-full bg-tara-primary hover:bg-tara-dark text-white font-semibold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-md">
+              <span class="iconify" data-icon="mdi:send" data-width="18"></span>
+              Submit Enquiry
+            </button>
+            <div id="formSuccess"
+              class="hidden mt-4 p-4 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm text-center font-medium">
+              <span class="iconify inline mr-1" data-icon="mdi:check-circle" data-width="18"></span> Thank you! We'll
+              get back to you shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- 13. FOOTER                                  -->
+  <!-- ════════════════════════════════════════════ -->
+  <footer class="bg-tara-dark text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-tara-primary flex items-center justify-center">
+              <span class="iconify text-white" data-icon="mdi:hospital-box" data-width="26"></span>
+            </div>
+            <span class="font-display font-bold text-xl">TARA Hospital</span>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed mb-6">
+            TARA Multispeciality & Children's Hospital — delivering compassionate, evidence-based healthcare to
+            Turkayamjal and beyond since 2020.
+          </p>
+          <div class="flex gap-3">
+            <a href="#"
+              class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tara-primary flex items-center justify-center transition-colors"><span
+                class="iconify" data-icon="mdi:facebook" data-width="18"></span></a>
+            <a href="#"
+              class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tara-primary flex items-center justify-center transition-colors"><span
+                class="iconify" data-icon="mdi:instagram" data-width="18"></span></a>
+            <a href="#"
+              class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tara-primary flex items-center justify-center transition-colors"><span
+                class="iconify" data-icon="mdi:youtube" data-width="18"></span></a>
+            <a href="#"
+              class="w-9 h-9 rounded-lg bg-white/10 hover:bg-tara-primary flex items-center justify-center transition-colors"><span
+                class="iconify" data-icon="mdi:twitter" data-width="18"></span></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#about" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">About Us</a>
+            </li>
+            <li><a href="#services" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Our
+                Services</a></li>
+            <li><a href="#specialities" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Super
+                Specialities</a></li>
+            <li><a href="#diagnostics"
+                class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Diagnostics</a></li>
+            <li><a href="#testimonials"
+                class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Patient Stories</a></li>
+            <li><a href="#contact" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Contact
+                Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Key Services</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Neonatology
+                (NICU)</a></li>
+            <li><a href="#" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Paediatric
+                Surgery</a></li>
+            <li><a href="#" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Obstetrics &
+                Gynaecology</a></li>
+            <li><a href="#" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Cardiology</a>
+            </li>
+            <li><a href="#" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">Orthopaedics</a>
+            </li>
+            <li><a href="#" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">24×7 Emergency</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Contact Us</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="iconify text-tara-secondary mt-0.5 shrink-0" data-icon="mdi:map-marker"
+                data-width="18"></span>
+              <span class="text-white/60 text-sm leading-relaxed">TARA Hospital Road, Turkayamjal, Abdullapurmet Mandal,
+                Ranga Reddy Dist., Telangana – 501510</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="iconify text-tara-secondary shrink-0" data-icon="mdi:phone" data-width="18"></span>
+              <a href="tel:+919876543210" class="text-white/60 hover:text-tara-secondary text-sm transition-colors">+91
+                98765 43210</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="iconify text-tara-secondary shrink-0" data-icon="mdi:phone" data-width="18"></span>
+              <a href="tel:+914000123456"
+                class="text-white/60 hover:text-tara-secondary text-sm transition-colors">040-0123 4567</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="iconify text-tara-secondary shrink-0" data-icon="mdi:email-outline" data-width="18"></span>
+              <a href="mailto:info@tarahospital.in"
+                class="text-white/60 hover:text-tara-secondary text-sm transition-colors">info@tarahospital.in</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/40 text-xs text-center md:text-left">&copy; 2025 TARA Multispeciality & Children's
+          Hospital. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-white/40 hover:text-white/70 text-xs transition-colors">Privacy Policy</a>
+          <a href="#" class="text-white/40 hover:text-white/70 text-xs transition-colors">Terms of Service</a>
+          <a href="#" class="text-white/40 hover:text-white/70 text-xs transition-colors">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- FLOATING SOCIAL ICONS (Bottom Right)        -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="social-float fixed bottom-6 right-6 z-40 flex flex-col gap-2.5">
+    <a href="#" class="w-11 h-11 rounded-xl bg-tara-dark shadow-lg flex items-center justify-center text-white"
+      title="Facebook"><span class="iconify" data-icon="mdi:facebook" data-width="20"></span></a>
+    <a href="#" class="w-11 h-11 rounded-xl bg-tara-dark shadow-lg flex items-center justify-center text-white"
+      title="Instagram"><span class="iconify" data-icon="mdi:instagram" data-width="20"></span></a>
+    <a href="#" class="w-11 h-11 rounded-xl bg-tara-dark shadow-lg flex items-center justify-center text-white"
+      title="YouTube"><span class="iconify" data-icon="mdi:youtube" data-width="20"></span></a>
+    <a href="https://wa.me/919876543210" target="_blank"
+      class="w-11 h-11 rounded-xl bg-green-600 shadow-lg flex items-center justify-center text-white"
+      title="WhatsApp"><span class="iconify" data-icon="mdi:whatsapp" data-width="20"></span></a>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- FLOATING APPOINTMENT BUTTON (Center Left)   -->
+  <!-- ════════════════════════════════════════════ -->
+  <button onclick="openModal(event)"
+    class="pulse-ring fixed left-0 top-1/2 -translate-y-1/2 z-40 bg-tara-primary hover:bg-tara-dark text-white rounded-r-xl px-3 py-5 shadow-xl transition-all group hidden md:flex flex-col items-center gap-2 writing-vertical"
+    style="writing-mode:vertical-rl;text-orientation:mixed;">
+    <!-- <span class="iconify group-hover:scale-110 transition-transform" data-icon="mdi:calendar-check" data-width="20"></span> -->
+    <span class="text-xs font-semibold tracking-widest uppercase">Book Appointment</span>
+  </button>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- APPOINTMENT MODAL                           -->
+  <!-- ════════════════════════════════════════════ -->
+  <div id="apptModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4"
+    style="background:rgba(0,0,0,0.5);backdrop-filter:blur(6px);">
+    <div
+      class="modal-box bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 relative">
+      <button onclick="closeModal()"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors">
+        <span class="iconify text-slate-600" data-icon="mdi:close" data-width="20"></span>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-tara-light flex items-center justify-center mx-auto mb-4">
+          <span class="iconify text-tara-primary" data-icon="mdi:calendar-clock" data-width="28"></span>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-slate-900">Book an Appointment</h3>
+        <p class="text-slate-500 text-sm mt-1">Fill in the details and we'll call you back</p>
+      </div>
+
+      <form id="modalForm" onsubmit="submitModal(event)" class="space-y-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Full Name *</label>
+          <input type="text" required
+            class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all"
+            placeholder="Enter your full name">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Phone *</label>
+            <input type="tel" required
+              class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all"
+              placeholder="+91 XXXXX">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Preferred Date</label>
+            <input type="date"
+              class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Department *</label>
+          <select required
+            class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all text-slate-600">
+            <option value="">Select department</option>
+            <option>Paediatrics & Neonatology</option>
+            <option>Obstetrics & Gynaecology</option>
+            <option>General Surgery</option>
+            <option>Cardiology</option>
+            <option>Orthopaedics</option>
+            <option>Neurology</option>
+            <option>General Medicine</option>
+            <option>Emergency & Trauma</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 mb-1.5 block">Additional Notes</label>
+          <textarea rows="3"
+            class="form-input w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white outline-none transition-all resize-none"
+            placeholder="Brief description of your concern..."></textarea>
+        </div>
+        <button type="submit"
+          class="w-full bg-tara-primary hover:bg-tara-dark text-white font-semibold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-md">
+          <span class="iconify" data-icon="mdi:check-circle-outline" data-width="18"></span>
+          Confirm Appointment
+        </button>
+        <div id="modalSuccess"
+          class="hidden p-3 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm text-center font-medium">
+          <span class="iconify inline mr-1" data-icon="mdi:check-circle" data-width="16"></span> Appointment request
+          submitted! We'll call you shortly.
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- SCRIPTS                                     -->
+  <!-- ════════════════════════════════════════════ -->
+  <script>
+    // ── Sticky Header ──
+    const header = document.getElementById('mainHeader');
+    const topbar = document.getElementById('topbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const topbarH = topbar.offsetHeight;
+
+      if (scrollY > topbarH) {
+        header.classList.add('header-solid');
+        header.style.top = '0';
+      } else {
+        header.classList.remove('header-solid');
+        header.style.top = topbarH + 'px';
+      }
+
+      // Hide topbar on scroll
+      if (scrollY > 80) {
+        topbar.style.transform = 'translateY(-100%)';
+        topbar.style.transition = 'transform 0.3s ease';
+        header.style.top = '0';
+      } else {
+        topbar.style.transform = 'translateY(0)';
+      }
+
+      lastScroll = scrollY;
+    });
+
+    // Initial position
+    header.style.top = topbar.offsetHeight + 'px';
+
+    // ── Mobile Menu ──
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    menuClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    // Close on mobile link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── Modal ──
+    function openModal(e) {
+      if (e) e.preventDefault();
+      document.getElementById('apptModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('apptModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on overlay click
+    document.getElementById('apptModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('apptModal')) closeModal();
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ── Form Submissions ──
+    function submitForm(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => document.getElementById('formSuccess').classList.add('hidden'), 5000);
+    }
+
+    function submitModal(e) {
+      e.preventDefault();
+      document.getElementById('modalSuccess').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('modalSuccess').classList.add('hidden');
+        closeModal();
+      }, 3000);
+    }
+
+    // ── FAQ Accordion ──
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotated'));
+
+      // Open clicked (if it was closed)
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.classList.add('rotated');
+      }
+    }
+
+    // ── Testimonial Carousel ──
+    let testiIndex = 0;
+    const testiTrack = document.getElementById('testiTrack');
+    const testiDots = document.getElementById('testiDots').children;
+    const totalSlides = 2;
+
+    function slideTesti(dir) {
+      testiIndex = (testiIndex + dir + totalSlides) % totalSlides;
+      testiTrack.style.transform = `translateX(-${testiIndex * 100}%)`;
+      updateDots();
+    }
+
+    function updateDots() {
+      Array.from(testiDots).forEach((dot, i) => {
+        dot.style.background = i === testiIndex ? '#fff' : 'rgba(255,255,255,0.3)';
+      });
+    }
+
+    // Auto-play
+    setInterval(() => slideTesti(1), 6000);
+
+    // ── Scroll Reveal ──
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ── Smooth Scroll for anchor links ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const headerH = document.getElementById('mainHeader').offsetHeight;
+          const top = target.offsetTop - headerH - 20;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+</body>
+
+</html>
